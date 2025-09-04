@@ -1,0 +1,2101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akhtar Store 3.0 - Mobile App Store</title>
+    <meta name="description" content="Jelajahi koleksi aplikasi kreatif, produktif, dan menghibur yang dibuat oleh Akhtar. Dari alat AI hingga game, temukan aplikasi favorit baru Anda.">
+    <meta name="author" content="Akhtar">
+    <meta name="keywords" content="Akhtar, aplikasi, play store, permainan, produktivitas, kreativitas, alat, kategori, premium">
+    <meta property="og:title" content="Akhtar Store 3.0 - Temukan Aplikasi Luar Biasa">
+    <meta property="og:description" content="Jelajahi koleksi aplikasi kreatif, produktif, dan menghibur yang dibuat oleh Akhtar.">
+    <meta property="og:type" content="website">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: #F8FAFC;
+        }
+        .bg-grid-pattern {
+            background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.15) 1px, transparent 0);
+            background-size: 20px 20px;
+        }
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .animate-in {
+            animation-duration: 0.3s;
+            animation-fill-mode: both;
+        }
+        .fade-in {
+            animation-name: fadeIn;
+        }
+        .slide-in-from-bottom {
+            animation-name: slideInFromBottom;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideInFromBottom {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        @keyframes shimmer {
+            0% {
+                background-position: -468px 0;
+            }
+            100% {
+                background-position: 468px 0;
+            }
+        }
+        .shimmer {
+            background: linear-gradient(90deg, #F59E0B 25%, #FBBF24 50%, #F59E0B 75%);
+            background-size: 468px 100%;
+            animation: shimmer 2s infinite;
+        }
+        .premium-glow {
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.3);
+        }
+        .premium-glow:hover {
+            box-shadow: 0 0 30px rgba(245, 158, 11, 0.5);
+        }
+        /* Ubah grid jadi scroll horizontal */
+        .app-grid {
+            display: flex;
+            overflow-x: auto;
+            padding: 0 16px;
+            gap: 16px;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        .app-grid::-webkit-scrollbar {
+            display: none;
+        }
+        .app-grid-container {
+            margin: 24px 0;
+        }
+        .app-card {
+            min-width: 100px;
+            aspect-ratio: 1;
+            background: white;
+            border-radius: 16px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            min-height: 140px;
+        }
+        .app-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        .app-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+        .app-icon.premium {
+            background: linear-gradient(135deg, #F59E0B, #FBBF24);
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+        }
+        .app-name {
+            font-size: 11px;
+            font-weight: 700;
+            color: #1F2937;
+            text-align: center;
+            line-height: 1.2;
+            margin-bottom: 4px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+        }
+        .app-details {
+            font-size: 9px;
+            color: #6B7280;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+        .app-button {
+            width: 100%;
+            padding: 6px 8px;
+            border-radius: 8px;
+            font-size: 10px;
+            font-weight: 700;
+            text-align: center;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .install-button {
+            background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+            color: white;
+        }
+        .premium-button {
+            background: linear-gradient(135deg, #F59E0B, #FBBF24);
+            color: white;
+        }
+        .disabled-button {
+            background: #9CA3AF;
+            color: white;
+            cursor: not-allowed;
+        }
+        .premium-badge {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            background: linear-gradient(135deg, #F59E0B, #FBBF24);
+            color: white;
+            font-size: 8px;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            z-index: 10;
+        }
+        .tab-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid #E5E7EB;
+            display: flex;
+            padding: 8px 0;
+            z-index: 50;
+        }
+        .tab-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .tab-item.active {
+            color: #3B82F6;
+        }
+        .tab-item:not(.active) {
+            color: #6B7280;
+        }
+        .tab-label {
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+        .content-container {
+            padding-bottom: 80px;
+        }
+        .header {
+            background: white;
+            border-bottom: 1px solid #E5E7EB;
+            padding: 16px;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+        }
+        .search-container {
+            display: flex;
+            align-items: center;
+            background: #F3F4F6;
+            border-radius: 16px;
+            padding: 12px 16px;
+            margin-top: 16px;
+        }
+        .search-input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            outline: none;
+            font-size: 16px;
+            color: #1F2937;
+            margin-left: 12px;
+        }
+        .search-input::placeholder {
+            color: #9CA3AF;
+        }
+        .section-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1F2937;
+            margin: 0;
+        }
+        .featured-scroll {
+            display: flex;
+            overflow-x: auto;
+            padding: 0 16px;
+            gap: 16px;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        .featured-scroll::-webkit-scrollbar {
+            display: none;
+        }
+        .featured-card {
+            min-width: 280px;
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            position: relative;
+        }
+        .featured-card.premium {
+            background: #FFFBEB;
+            border: 2px solid #FED7AA;
+        }
+        .featured-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+        .featured-icon.premium {
+            background: linear-gradient(135deg, #F59E0B, #FBBF24);
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+        }
+        .featured-info {
+            flex: 1;
+        }
+        .featured-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1F2937;
+            margin-bottom: 4px;
+        }
+        .featured-details {
+            font-size: 14px;
+            color: #6B7280;
+            margin-bottom: 4px;
+        }
+        .featured-price {
+            font-size: 14px;
+            font-weight: 700;
+            color: #F59E0B;
+        }
+        .featured-button {
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 100;
+        }
+        .modal-content {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 64px 32px;
+            text-align: center;
+        }
+        .empty-icon {
+            width: 80px;
+            height: 80px;
+            color: #D1D5DB;
+            margin-bottom: 16px;
+        }
+        .empty-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1F2937;
+            margin-bottom: 8px;
+        }
+        .empty-subtitle {
+            font-size: 16px;
+            color: #6B7280;
+            line-height: 1.5;
+        }
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+        }
+        .profile-avatar-text {
+            font-size: 36px;
+            font-weight: 800;
+            color: white;
+        }
+        .stats-container {
+            display: flex;
+            background: white;
+            padding: 24px 32px;
+            border-bottom: 1px solid #E5E7EB;
+        }
+        .stat-item {
+            flex: 1;
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 32px;
+            font-weight: 800;
+            color: #1F2937;
+            margin-bottom: 4px;
+        }
+        .stat-label {
+            font-size: 14px;
+            color: #6B7280;
+            font-weight: 600;
+        }
+        .stat-divider {
+            width: 1px;
+            background: #E5E7EB;
+            margin: 0 16px;
+        }
+    </style>
+</head>
+<body>
+    <div id="app"></div>
+    <script>
+        const appsData = [
+            { id: 1, name: 'AI Image Creator', category: 'Kreativitas', icon: 'Bot', url: 'ai-create-image-by-akhtar.txt', size: 15.2, featured: true },
+            { id: 2, name: 'Office Suite', category: 'Produktifitas', icon: 'Briefcase', url: 'aplikasi-koding-dan-power-poin.txt', size: 25.5, featured: true },
+            { id: 3, name: 'Easy Cloud', category: 'Penyimpanan', icon: 'Cloud', url: 'easy-cloud.txt', size: 8.1, featured: false },
+            { id: 4, name: 'Easy Data', category: 'Produktifitas', icon: 'BarChart3', url: 'easy-data.txt', size: 5.4 },
+            { id: 5, name: 'Easy Maps', category: 'Navigasi', icon: 'Map', url: 'easy-map.txt', size: 12.8 },
+            { id: 6, name: 'Easy Search', category: 'Utilitas', icon: 'Search', url: 'easy-search.txt', size: 2.3 },
+            { id: 7, name: 'Easy Translate', category: 'Utilitas', icon: 'Globe', url: 'easy-translate.txt', size: 4.9 },
+            { id: 8, name: 'Code Viewer', category: 'Developer', icon: 'Code', url: 'easy-view-kode.txt', size: 1.8 },
+            { id: 9, name: 'Drawing App', category: 'Kreativitas', icon: 'Brush', url: 'gambar-akhtar.html', size: 3.5 },
+            { id: 10, name: 'Block Blast', category: 'Permainan', icon: 'Square', url: 'block-blast.txt', size: 22.7 },
+            { id: 11, name: 'Batu Gunting Kertas', category: 'Permainan', icon: 'Scissors', url: 'gunting-batu-kertas.txt', size: 1.5 },
+            { id: 12, name: 'Klik Cepat', category: 'Permainan', icon: 'MousePointer', url: 'klick-cepat.txt', size: 1.2 },
+            { id: 13, name: 'Kartu Memori', category: 'Permainan', icon: 'Brain', url: 'memory-card.txt', size: 2.1 },
+            { id: 14, name: 'Tebak Angka', category: 'Permainan', icon: 'Hash', url: 'tebak-angka.txt', size: 0.9 },
+            { id: 15, name: 'Tic Tac Toe', category: 'Permainan', icon: 'Grid3X3', url: 'tic-tac-toe.txt', size: 0.8 },
+            { id: 16, name: 'Kuis Trivia', category: 'Permainan', icon: 'HelpCircle', url: 'trivia-quiz.txt', size: 3.3 },
+            { id: 17, name: 'HTML File Reader', category: 'Developer', icon: 'FileCode', url: 'html file reader.txt', size: 0.5 },
+            { id: 18, name: 'Notepad Sederhana', category: 'Produktifitas', icon: 'StickyNote', url: 'notepad.txt', size: 0.6 },
+            { id: 19, name: 'Jadwal Sholat', category: 'Religi', icon: 'Clock', url: 'jadwal solat.txt', size: 4.5 },
+            { id: 20, name: 'Background Remover', category: 'Kreativitas', icon: 'Sparkles', url: 'background-remover.html', size: 6.2 },
+            { id: 21, name: 'Kalkulator', category: 'Utilitas', icon: 'Calculator', url: 'kalkulator.txt', size: 1.1 },
+            { id: 22, name: 'QR Code Generator', category: 'Utilitas', icon: 'QrCode', url: 'qr-code-generator.txt', size: 1.4 },
+            { id: 23, name: 'Quran Apps', category: 'Religi', icon: 'BookOpen', url: 'quran-app.txt', size: 18.0, featured: true },
+            { id: 24, name: 'Stopwatch & Timer', category: 'Utilitas', icon: 'Timer', url: 'stopwatch.html', size: 0.7, featured: false },
+            { id: 25, name: 'Konverter Satuan', category: 'Utilitas', icon: 'RefreshCw', url: 'konverter_satuan.html', size: 0.9 },
+            { id: 26, name: 'Pembuat Kata Sandi', category: 'Keamanan', icon: 'Key', url: 'pembuat-kata-sandi.html', size: 0.6, featured: false },
+            { id: 27, name: 'Penghitung Kata', category: 'Produktifitas', icon: 'FileText', url: 'penghitung-kata.html', size: 0.5 },
+            { id: 28, name: 'Speed Test', category: 'Utilitas', icon: 'Zap', url: 'speed-test.txt', size: 1.8, featured: false },
+            { id: 29, name: 'Fisika Simulator', category: 'Permainan', icon: 'Atom', url: 'fisika-simulator.html', size: 5.5, featured: false },
+            { id: 30, name: 'Penggabung HTML', category: 'Developer', icon: 'Link', url: 'html-merger.html', size: 2.1 },
+            { id: 31, name: 'Jurnal Hati', category: 'Kesehatan & Kebugaran', icon: 'Heart', url: 'jurnal-hati.txt', size: 3.1 },
+            { id: 32, name: 'Manajer Anggaran', category: 'Keuangan', icon: 'DollarSign', url: 'manajer-anggaran.txt', size: 4.2 },
+            { id: 33, name: 'Perencana Perjalanan', category: 'Perjalanan', icon: 'Plane', url: 'perencana-perjalanan.txt', size: 9.5 },
+            { id: 34, name: 'Pelacak Kebiasaan', category: 'Produktifitas', icon: 'CheckSquare', url: 'pelacak-kebiasaan.txt', size: 2.9 },
+            { id: 35, name: 'Perekam Suara', category: 'Utilitas', icon: 'Mic', url: 'perekam-suara.txt', size: 3.2 },
+            { id: 36, name: 'Cuaca & Iklim', category: 'Gaya Hidup', icon: 'Sun', url: 'cuaca-dan-iklim.txt', size: 6.5, featured: false },
+            { id: 37, name: 'Editor Markdown', category: 'Developer', icon: 'FileEdit', url: 'editor-markdown.txt', size: 4.1 },
+            { id: 38, name: 'Penghasil Palet Warna', category: 'Kreativitas', icon: 'Palette', url: 'penghasil-palet-warna.txt', size: 1.9, featured: false },
+            { id: 39, name: 'Aplikasi Koding', category: 'Developer', icon: 'Terminal', url: 'aplikasi-koding.txt', size: 5.0 },
+            { id: 40, name: 'Spin Wheel', category: 'Permainan', icon: 'RotateCcw', url: 'spin-wheel.txt', size: 1.5 },
+            { id: 41, name: 'Lempar Dadu', category: 'Permainan', icon: 'Dice1', url: 'lempar-dadu.txt', size: 0.8 },
+            { id: 42, name: 'Cube Runner 3D', category: '3D Games', icon: 'Box', url: 'cube_runner_3d.html', size: 12.5 },
+            { id: 43, name: 'Space Explorer', category: '3D Games', icon: 'Rocket', url: 'space_explorer.html', size: 25.0 },
+            { id: 44, name: 'Maze Master 3D', category: '3D Games', icon: 'Hexagon', url: '#', size: 18.0, comingSoon: true },
+            { id: 45, name: 'Ludo', category: 'Permainan', icon: 'Dice6', url: 'ludo.html', size: 1.5 },
+            { id: 46, name: 'Pembuat Stiker', category: 'Kreativitas', icon: 'Sticker', url: '#', size: 2.5, comingSoon: true },
+            { id: 47, name: 'Editor Video', category: 'Kreativitas', icon: 'Video', url: '#', size: 35.0, comingSoon: true },
+            { id: 48, name: 'Desain Logo', category: 'Kreativitas', icon: 'Pen', url: '#', size: 8.5, comingSoon: true },
+            { id: 49, name: 'Pemindai Dokumen', category: 'Utilitas', icon: 'Scan', url: '#', size: 7.2, comingSoon: true },
+            { id: 50, name: 'Catur Online', category: 'Permainan', icon: 'Crown', url: '#', size: 5.8, comingSoon: true },
+            { id: 51, name: 'Sudoku', category: 'Permainan', icon: 'Grid9X9', url: '#', size: 1.2, comingSoon: true },
+            { id: 52, name: '2048', category: 'Permainan', icon: 'Brain', url: '#', size: 0.9, comingSoon: true },
+            { id: 53, name: 'Manajer Kata Sandi', category: 'Keamanan', icon: 'Lock', url: 'password-manager.html', size: 5.5, featured: false },
+            { id: 54, name: 'VPN Aman', category: 'Keamanan', icon: 'Shield', url: 'vpn.html', size: 8.0, featured: false },
+            { id: 55, name: 'Hadits Harian', category: 'Religi', icon: 'BookText', url: 'hadits-harian.txt', size: 3.0 },
+            { id: 56, name: 'Kalkulator PPN', category: 'Keuangan', icon: 'Receipt', url: 'ppn-calculator.html', size: 1.2 },
+            { id: 57, name: 'AI Assistant Pro', category: 'Produktifitas', icon: 'Bot', url: '#', size: 45.0, comingSoon: true, premium: true, price: 99000, description: 'Asisten AI canggih dengan fitur premium dan unlimited access' },
+            { id: 58, name: 'Photo Editor Pro', category: 'Kreativitas', icon: 'Camera', url: '#', size: 28.0, comingSoon: true, premium: true, price: 79000, description: 'Editor foto profesional dengan AI enhancement dan filter premium' },
+            { id: 59, name: 'Fitness Tracker Pro', category: 'Kesehatan & Kebugaran', icon: 'Dumbbell', url: '#', size: 32.0, comingSoon: true, premium: true, price: 149000, description: 'Pelacak kebugaran lengkap dengan personal trainer AI dan meal planner' },
+            { id: 60, name: 'Music Studio Pro', category: 'Musik', icon: 'Music', url: '#', size: 55.0, comingSoon: true, premium: true, price: 199000, description: 'Studio musik profesional dengan 500+ instrumen virtual dan AI composer' },
+            { id: 61, name: 'Language Learning Pro', category: 'Pendidikan', icon: 'GraduationCap', url: '#', size: 38.0, comingSoon: true, premium: true, price: 129000, description: 'Belajar 50+ bahasa dengan AI tutor personal dan sertifikat resmi' },
+            { id: 62, name: 'Project Manager Pro', category: 'Produktifitas', icon: 'Briefcase', url: '#', size: 41.0, comingSoon: true, premium: true, price: 169000, description: 'Manajemen proyek enterprise dengan analytics, automation, dan team collaboration' }
+        ];
+
+        let currentTab = 'store';
+        let searchQuery = '';
+        let selectedApp = null;
+        let downloadProgress = 0;
+        let downloadedMB = 0;
+        let isDownloadComplete = false;
+        let downloadStatus = '';
+
+        function formatPrice(price) {
+            return `Rp ${(price / 1000).toFixed(0)}k`;
+        }
+
+        function getIconName(iconName) {
+            const iconMap = {
+                'Bot': 'bot', 'Briefcase': 'briefcase', 'Cloud': 'cloud', 'BarChart3': 'bar-chart-3',
+                'Map': 'map', 'Search': 'search', 'Globe': 'globe', 'Code': 'code', 'Brush': 'brush',
+                'Square': 'square', 'Scissors': 'scissors', 'MousePointer': 'mouse-pointer', 'Brain': 'brain',
+                'Hash': 'hash', 'Grid3X3': 'grid-3x3', 'HelpCircle': 'help-circle', 'FileCode': 'file-code',
+                'StickyNote': 'sticky-note', 'Clock': 'clock', 'Sparkles': 'sparkles', 'Calculator': 'calculator',
+                'QrCode': 'qr-code', 'BookOpen': 'book-open', 'Timer': 'timer', 'RefreshCw': 'refresh-cw',
+                'Key': 'key', 'FileText': 'file-text', 'Zap': 'zap', 'Atom': 'atom', 'Link': 'link',
+                'Heart': 'heart', 'DollarSign': 'dollar-sign', 'Plane': 'plane', 'CheckSquare': 'check-square',
+                'Mic': 'mic', 'Sun': 'sun', 'FileEdit': 'file-edit', 'Palette': 'palette', 'Terminal': 'terminal',
+                'RotateCcw': 'rotate-ccw', 'Dice1': 'dice-1', 'Box': 'box', 'Rocket': 'rocket', 'Hexagon': 'hexagon',
+                'Dice6': 'dice-6', 'Sticker': 'sticker', 'Video': 'video', 'Pen': 'pen', 'Crown': 'crown',
+                'Grid9X9': 'grid-3x3', 'Lock': 'lock', 'Shield': 'shield', 'BookText': 'book-text', 'Receipt': 'receipt',
+                'Camera': 'camera', 'Dumbbell': 'dumbbell', 'Music': 'music', 'GraduationCap': 'graduation-cap', 'Scan': 'scan'
+            };
+            return iconMap[iconName] || 'square';
+        }
+
+        function renderHeader() {
+            return `
+                <div class="header">
+                    <div>
+                        <h1 style="font-size: 32px; font-weight: 800; margin-bottom: 4px; margin-top: 8px;">
+                            <span style="color: #3B82F6;">Akhtar</span><span style="color: #8B5CF6;">Store</span><span style="color: #6366F1; font-size: 24px; font-weight: 400;"> 3.0</span>
+                        </h1>
+                        <p style="font-size: 14px; color: #6B7280; font-weight: 600;">
+                            62 aplikasi tersedia • 6 premium
+                        </p>
+                    </div>
+                    <div class="search-container">
+                        <i data-lucide="search" style="width: 20px; height: 20px; color: #6B7280;"></i>
+                        <input
+                            type="text"
+                            id="searchInput"
+                            class="search-input"
+                            placeholder="Cari aplikasi amazing..."
+                            value="${searchQuery}"
+                        />
+                        <button
+                            onclick="currentTab = 'profile'; render()"
+                            style="width: 40px; height: 40px; border-radius: 12px; background: #EBF4FF; display: flex; align-items: center; justify-content: center; border: none; cursor: pointer; margin-left: 12px;"
+                        >
+                            <i data-lucide="user" style="width: 20px; height: 20px; color: #3B82F6;"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderTabBar() {
+            const tabs = [
+                { id: 'store', label: 'Store', icon: 'store' },
+                { id: 'search', label: 'Search', icon: 'search' },
+                { id: 'favorites', label: 'Favorites', icon: 'heart' },
+                { id: 'profile', label: 'Profile', icon: 'user' }
+            ];
+            return `
+                <div class="tab-bar">
+                    ${tabs.map(tab => `
+                        <div 
+                            class="tab-item ${currentTab === tab.id ? 'active' : ''}"
+                            onclick="currentTab = '${tab.id}'; render()"
+                        >
+                            <i data-lucide="${tab.icon}" style="width: 24px; height: 24px;"></i>
+                            <span class="tab-label">${tab.label}</span>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function renderAppCard(app) {
+            return `
+                <div class="app-card ${app.premium ? 'premium-glow' : ''}" onclick="openDownloadModal(${app.id})">
+                    ${app.premium ? `
+                        <div class="premium-badge">
+                            <i data-lucide="crown" style="width: 8px; height: 8px;"></i>
+                            <span>PRO</span>
+                        </div>
+                    ` : ''}
+                    <div class="app-icon ${app.premium ? 'premium' : ''}">
+                        <i data-lucide="${getIconName(app.icon)}" style="width: 20px; height: 20px; color: white;"></i>
+                    </div>
+                    <div class="app-name">${app.name}</div>
+                    <div class="app-details">
+                        ${app.category} • ${app.size} MB
+                    </div>
+                    ${app.premium && app.price ? `
+                        <div style="font-size: 10px; font-weight: 700; color: #F59E0B; margin-bottom: 8px;">
+                            ${formatPrice(app.price)}
+                        </div>
+                    ` : ''}
+                    <button class="app-button ${
+                        app.comingSoon 
+                            ? (app.premium ? 'premium-button' : 'disabled-button')
+                            : 'install-button'
+                    }" ${app.comingSoon && !app.premium ? 'disabled' : ''}>
+                        ${app.comingSoon ? (app.premium ? 'Pre-Order' : 'Segera Hadir') : 'Install'}
+                    </button>
+                </div>
+            `;
+        }
+
+        function renderFeaturedCard(app) {
+            return `
+                <div class="featured-card ${app.premium ? 'premium' : ''}" onclick="openDownloadModal(${app.id})">
+                    ${app.premium ? `
+                        <div class="premium-badge">
+                            <i data-lucide="crown" style="width: 12px; height: 12px;"></i>
+                            <span>PRO</span>
+                        </div>
+                    ` : ''}
+                    <div class="featured-icon ${app.premium ? 'premium' : ''}">
+                        <i data-lucide="${getIconName(app.icon)}" style="width: 32px; height: 32px; color: white;"></i>
+                    </div>
+                    <div class="featured-info">
+                        <div class="featured-name">${app.name}</div>
+                        <div class="featured-details">${app.category} • ${app.size} MB</div>
+                        ${app.premium && app.price ? `
+                            <div class="featured-price">${formatPrice(app.price)}</div>
+                        ` : ''}
+                    </div>
+                    <button class="featured-button ${
+                        app.comingSoon 
+                            ? (app.premium ? 'premium-button' : 'disabled-button')
+                            : 'install-button'
+                    }" ${app.comingSoon && !app.premium ? 'disabled' : ''}>
+                        ${app.comingSoon ? (app.premium ? 'Pre-Order' : 'Segera Hadir') : 'Install'}
+                    </button>
+                </div>
+            `;
+        }
+
+        function renderStoreTab() {
+            const filteredApps = searchQuery 
+                ? appsData.filter(app => 
+                    app.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                    app.category.toLowerCase().includes(searchQuery.toLowerCase())
+                  )
+                : appsData;
+            const featuredApps = filteredApps.filter(app => app.featured);
+            const premiumApps = filteredApps.filter(app => app.premium && app.comingSoon);
+            const categories = [...new Set(appsData.map(app => app.category))];
+            let content = renderHeader();
+            content += '<div class="content-container">';
+
+            if (searchQuery) {
+                content += `
+                    <div class="app-grid-container">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin: 0 16px 16px;">
+                            <h2 class="section-title">Hasil Pencarian</h2>
+                            <span style="font-size: 12px; color: #6B7280;">${filteredApps.length} hasil</span>
+                        </div>
+                        <div class="app-grid">
+                            ${filteredApps.map(app => renderAppCard(app)).join('')}
+                        </div>
+                    </div>
+                `;
+            } else {
+                if (featuredApps.length > 0) {
+                    content += `
+                        <div class="section-title">Aplikasi Unggulan</div>
+                        <div class="featured-scroll">
+                            ${featuredApps.map(app => renderFeaturedCard(app)).join('')}
+                        </div>
+                    `;
+                }
+                if (premiumApps.length > 0) {
+                    content += `
+                        <div style="display: flex; align-items: center; margin: 24px 16px 16px 16px;">
+                            <i data-lucide="crown" style="width: 32px; height: 32px; color: #F59E0B; margin-right: 12px;"></i>
+                            <h2 style="font-size: 24px; font-weight: 800; color: #D97706;">
+                                Aplikasi Premium
+                            </h2>
+                        </div>
+                        <div class="featured-scroll">
+                            ${premiumApps.map(app => renderFeaturedCard(app)).join('')}
+                        </div>
+                    `;
+                }
+                categories.forEach(category => {
+                    const categoryApps = appsData.filter(app => 
+                        app.category === category && (!app.premium || !app.comingSoon)
+                    );
+                    if (categoryApps.length === 0) return;
+                    content += `
+                        <div class="app-grid-container">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin: 0 16px 16px;">
+                                <h2 class="section-title">${category}</h2>
+                                <span style="font-size: 12px; color: #6B7280;">${categoryApps.length} aplikasi</span>
+                            </div>
+                            <div class="app-grid">
+                                ${categoryApps.map(app => renderAppCard(app)).join('')}
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+            content += '</div>';
+            return content;
+        }
+
+        function renderSearchTab() {
+            const filteredApps = searchQuery
+                ? appsData.filter(app =>
+                    app.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                    app.category.toLowerCase().includes(searchQuery.toLowerCase())
+                  )
+                : [];
+            return `
+                <div class="header">
+                    <h1 style="font-size: 32px; font-weight: 800; margin-bottom: 8px; margin-top: 8px; color: #1F2937;">
+                        Cari Aplikasi
+                    </h1>
+                    <div class="search-container">
+                        <i data-lucide="search" style="width: 20px; height: 20px; color: #6B7280;"></i>
+                        <input
+                            type="text"
+                            id="searchInput"
+                            class="search-input"
+                            placeholder="Cari aplikasi amazing..."
+                            value="${searchQuery}"
+                        />
+                    </div>
+                </div>
+                <div class="content-container">
+                    ${searchQuery ? `
+                        <div class="app-grid-container">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin: 0 16px 16px;">
+                                <h2 class="section-title">Hasil Pencarian</h2>
+                                <span style="font-size: 12px; color: #6B7280;">${filteredApps.length} hasil</span>
+                            </div>
+                            <div class="app-grid">
+                                ${filteredApps.map(app => renderAppCard(app)).join('')}
+                            </div>
+                        </div>
+                    ` : `
+                        <div class="empty-state">
+                            <i data-lucide="search" class="empty-icon"></i>
+                            <div class="empty-title">Mulai Pencarian</div>
+                            <div class="empty-subtitle">
+                                Ketik nama aplikasi atau kategori yang ingin Anda cari
+                            </div>
+                        </div>
+                    `}
+                </div>
+            `;
+        }
+
+        function renderFavoritesTab() {
+            const favoriteApps = appsData.filter(app => app.featured);
+            return `
+                <div class="header">
+                    <h1 style="font-size: 32px; font-weight: 800; margin-bottom: 8px; margin-top: 8px; color: #1F2937;">
+                        Favorit
+                    </h1>
+                    <p style="font-size: 16px; color: #6B7280;">
+                        ${favoriteApps.length} aplikasi favorit Anda
+                    </p>
+                </div>
+                <div class="content-container">
+                    ${favoriteApps.length > 0 ? `
+                        <div class="app-grid-container">
+                            <div class="app-grid">
+                                ${favoriteApps.map(app => renderAppCard(app)).join('')}
+                            </div>
+                        </div>
+                    ` : `
+                        <div class="empty-state">
+                            <i data-lucide="heart" class="empty-icon"></i>
+                            <div class="empty-title">Belum Ada Favorit</div>
+                            <div class="empty-subtitle">
+                                Aplikasi yang Anda tandai sebagai favorit akan muncul di sini
+                            </div>
+                        </div>
+                    `}
+                </div>
+            `;
+        }
+
+        function renderProfileTab() {
+            return `
+                <div class="header" style="text-align: center; padding: 32px 16px;">
+                    <div class="profile-avatar">
+                        <span class="profile-avatar-text">AK</span>
+                    </div>
+                    <h1 style="font-size: 24px; font-weight: 800; color: #1F2937; margin-bottom: 4px;">
+                        Akhtar
+                    </h1>
+                    <p style="font-size: 16px; color: #F59E0B; font-weight: 600;">
+                        Premium User
+                    </p>
+                </div>
+                <div class="stats-container">
+                    <div class="stat-item">
+                        <div class="stat-number">62</div>
+                        <div class="stat-label">Aplikasi</div>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <div class="stat-number">6</div>
+                        <div class="stat-label">Premium</div>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <div class="stat-number">3</div>
+                        <div class="stat-label">Favorit</div>
+                    </div>
+                </div>
+                <div class="content-container" style="padding: 24px 16px;">
+                    <div style="background: white; border-radius: 16px; overflow: hidden; margin-bottom: 24px;">
+                        <div style="display: flex; align-items: center; padding: 16px 20px; border-bottom: 1px solid #F3F4F6;">
+                            <i data-lucide="crown" style="width: 24px; height: 24px; color: #F59E0B; margin-right: 16px;"></i>
+                            <span style="flex: 1; font-size: 16px; font-weight: 600; color: #1F2937;">Berlangganan Premium</span>
+                            <span style="background: #F59E0B; color: white; font-size: 12px; font-weight: 800; padding: 4px 8px; border-radius: 8px;">PRO</span>
+                        </div>
+                        <div style="display: flex; align-items: center; padding: 16px 20px; border-bottom: 1px solid #F3F4F6;">
+                            <i data-lucide="download" style="width: 24px; height: 24px; color: #6B7280; margin-right: 16px;"></i>
+                            <span style="flex: 1; font-size: 16px; font-weight: 600; color: #1F2937;">Unduhan Saya</span>
+                        </div>
+                        <div style="display: flex; align-items: center; padding: 16px 20px; border-bottom: 1px solid #F3F4F6;">
+                            <i data-lucide="heart" style="width: 24px; height: 24px; color: #6B7280; margin-right: 16px;"></i>
+                            <span style="flex: 1; font-size: 16px; font-weight: 600; color: #1F2937;">Aplikasi Favorit</span>
+                        </div>
+                        <div style="display: flex; align-items: center; padding: 16px 20px;">
+                            <i data-lucide="settings" style="width: 24px; height: 24px; color: #6B7280; margin-right: 16px;"></i>
+                            <span style="flex: 1; font-size: 16px; font-weight: 600; color: #1F2937;">Pengaturan</span>
+                        </div>
+                    </div>
+                    <button 
+                        onclick="showLogoutConfirm()"
+                        style="display: flex; align-items: center; justify-content: center; background: #EF4444; padding: 16px; border-radius: 16px; width: 100%; border: none; cursor: pointer;"
+                    >
+                        <i data-lucide="log-out" style="width: 20px; height: 20px; color: white; margin-right: 8px;"></i>
+                        <span style="color: white; font-size: 16px; font-weight: 700;">Keluar</span>
+                    </button>
+                </div>
+            `;
+        }
+
+        function renderDownloadModal() {
+            if (!selectedApp) return '';
+            return `
+                <div class="modal-overlay" onclick="closeDownloadModal()">
+                    <div class="modal-content" onclick="event.stopPropagation()">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px;">
+                            <div style="display: flex; align-items: center; gap: 16px; flex: 1;">
+                                <div class="featured-icon ${selectedApp.premium ? 'premium' : ''}">
+                                    <i data-lucide="${getIconName(selectedApp.icon)}" style="width: 32px; height: 32px; color: white;"></i>
+                                    ${selectedApp.premium ? `
+                                        <div style="position: absolute; top: -4px; right: -4px; background: #F59E0B; border-radius: 50%; padding: 4px;">
+                                            <i data-lucide="crown" style="width: 12px; height: 12px; color: white;"></i>
+                                        </div>
+                                    ` : ''}
+                                </div>
+                                <div style="flex: 1; min-width: 0;">
+                                    <h3 style="font-size: 18px; font-weight: 700; color: #1F2937; margin-bottom: 4px;">
+                                        ${selectedApp.name}
+                                    </h3>
+                                    <p style="font-size: 14px; color: #6B7280; margin-bottom: 4px;">
+                                        ${selectedApp.category} • ${selectedApp.size} MB
+                                    </p>
+                                    ${selectedApp.premium && selectedApp.price ? `
+                                        <p style="font-size: 14px; font-weight: 700; color: #F59E0B;">
+                                            ${formatPrice(selectedApp.price)}
+                                        </p>
+                                    ` : ''}
+                                </div>
+                            </div>
+                            <button
+                                onclick="closeDownloadModal()"
+                                style="padding: 8px; border-radius: 12px; background: transparent; border: none; cursor: pointer; color: #6B7280;"
+                            >
+                                <i data-lucide="x" style="width: 20px; height: 20px;"></i>
+                            </button>
+                        </div>
+                        ${selectedApp.premium && selectedApp.description ? `
+                            <div style="margin-bottom: 24px; padding: 16px; background: linear-gradient(135deg, #FFFBEB, #FEF3C7); border-radius: 12px; border: 1px solid #FED7AA;">
+                                <h4 style="font-size: 14px; font-weight: 700; color: #92400E; margin-bottom: 8px; display: flex; align-items: center;">
+                                    <i data-lucide="star" style="width: 16px; height: 16px; margin-right: 4px;"></i>
+                                    Fitur Premium
+                                </h4>
+                                <p style="font-size: 12px; color: #A16207;">
+                                    ${selectedApp.description}
+                                </p>
+                            </div>
+                        ` : ''}
+                        ${!isDownloadComplete ? `
+                            <div style="margin-bottom: 24px;">
+                                <p style="text-align: center; font-weight: 600; color: #3B82F6; margin-bottom: 16px;" id="download-status-text">
+                                    ${downloadStatus}
+                                </p>
+                                <div style="width: 100%; background: #E5E7EB; border-radius: 12px; height: 12px; overflow: hidden;">
+                                    <div id="download-progress-bar"
+                                         style="height: 100%; background: linear-gradient(135deg, #3B82F6, #8B5CF6); border-radius: 12px; transition: width 0.5s ease; width: ${downloadProgress}%;"
+                                    ></div>
+                                </div>
+                                <p id="download-progress-text" style="text-align: center; font-size: 12px; color: #6B7280; margin-top: 8px;">
+                                    ${downloadedMB.toFixed(2)} MB / ${selectedApp.size} MB
+                                </p>
+                            </div>
+                        ` : `
+                            <div style="text-align: center; margin-bottom: 24px;">
+                                <div style="width: 80px; height: 80px; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; background: ${
+                                    selectedApp.comingSoon 
+                                        ? (selectedApp.premium ? 'linear-gradient(135deg, #FEF3C7, #FED7AA)' : 'linear-gradient(135deg, #F3F4F6, #E5E7EB)')
+                                        : 'linear-gradient(135deg, #DCFCE7, #BBF7D0)'
+                                };">
+                                    ${selectedApp.comingSoon ? (
+                                        selectedApp.premium 
+                                            ? '<i data-lucide="crown" style="width: 40px; height: 40px; color: #F59E0B;"></i>'
+                                            : '<i data-lucide="clock" style="width: 40px; height: 40px; color: #6B7280;"></i>'
+                                    ) : '<i data-lucide="check-circle" style="width: 40px; height: 40px; color: #10B981;"></i>'}
+                                </div>
+                                <h4 style="font-size: 20px; font-weight: 700; color: #1F2937; margin-bottom: 8px;">
+                                    ${selectedApp.comingSoon 
+                                        ? (selectedApp.premium ? 'Premium - Segera Hadir!' : 'Segera Hadir!')
+                                        : 'Unduhan Selesai!'
+                                    }
+                                </h4>
+                                <p style="color: #6B7280; font-size: 14px; margin-bottom: 16px;">
+                                    ${selectedApp.comingSoon 
+                                        ? (selectedApp.premium 
+                                            ? 'Aplikasi premium ini masih dalam pengembangan. Pre-order sekarang!'
+                                            : 'Aplikasi ini masih dalam pengembangan.'
+                                          )
+                                        : 'Aplikasi siap digunakan. Klik untuk membuka.'
+                                    }
+                                </p>
+                                <button
+                                    onclick="${selectedApp.comingSoon ? 'closeDownloadModal()' : 'openApp()'}"
+                                    style="width: 100%; font-weight: 700; padding: 12px 24px; border-radius: 12px; border: none; cursor: pointer; transition: all 0.2s ease; ${
+                                        selectedApp.comingSoon
+                                            ? (selectedApp.premium 
+                                                ? 'background: linear-gradient(135deg, #F59E0B, #FBBF24); color: white;'
+                                                : 'background: #9CA3AF; color: white;'
+                                              )
+                                            : 'background: linear-gradient(135deg, #10B981, #059669); color: white;'
+                                    }"
+                                >
+                                    ${selectedApp.comingSoon 
+                                        ? (selectedApp.premium ? 'Pre-Order Sekarang' : 'Kembali')
+                                        : 'Buka Aplikasi'
+                                    }
+                                </button>
+                            </div>
+                        `}
+                        <button
+                            onclick="closeDownloadModal()"
+                            style="width: 100%; margin-top: 16px; color: #6B7280; font-weight: 500; padding: 8px; background: transparent; border: none; cursor: pointer;"
+                        >
+                            Tutup
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderCurrentTab() {
+            switch (currentTab) {
+                case 'search': return renderSearchTab();
+                case 'favorites': return renderFavoritesTab();
+                case 'profile': return renderProfileTab();
+                default: return renderStoreTab();
+            }
+        }
+
+        // Update modal tanpa re-render
+        function updateDownloadModal() {
+            if (!selectedApp) return;
+            const bar = document.getElementById('download-progress-bar');
+            const text = document.getElementById('download-progress-text');
+            const status = document.getElementById('download-status-text');
+            if (bar) bar.style.width = `${downloadProgress}%`;
+            if (text) text.textContent = `${downloadedMB.toFixed(2)} MB / ${selectedApp.size} MB`;
+            if (status) status.textContent = downloadStatus;
+        }
+
+        function openDownloadModal(appId) {
+            selectedApp = appsData.find(app => app.id === appId);
+            if (!selectedApp) return;
+            downloadProgress = 0;
+            downloadedMB = 0;
+            isDownloadComplete = false;
+            if (selectedApp.comingSoon) {
+                downloadStatus = selectedApp.premium ? 'Aplikasi Premium - Segera Hadir!' : 'Aplikasi ini akan segera hadir!';
+                setTimeout(() => {
+                    isDownloadComplete = true;
+                    render();
+                }, 1000);
+                render();
+                return;
+            }
+            downloadStatus = 'Mengunduh...';
+            render();
+            const interval = setInterval(() => {
+                if (isDownloadComplete) {
+                    clearInterval(interval);
+                    return;
+                }
+                const increment = Math.random() * 15 + 5;
+                downloadProgress = Math.min(downloadProgress + increment, 100);
+                downloadedMB = (downloadProgress / 100) * selectedApp.size;
+                if (downloadProgress >= 100) {
+                    downloadStatus = 'Unduhan Selesai!';
+                    setTimeout(() => {
+                        isDownloadComplete = true;
+                        clearInterval(interval);
+                        render();
+                    }, 500);
+                }
+                updateDownloadModal();
+            }, 200);
+        }
+
+        function closeDownloadModal() {
+            selectedApp = null;
+            render();
+        }
+
+        function openApp() {
+            if (selectedApp && !selectedApp.comingSoon) {
+                try {
+                    window.open('https://github.com/akhtarnurrahman1/apaan-sih132', '_blank');
+                } catch (error) {
+                    console.error('Error opening app:', error);
+                    alert('Tidak dapat membuka aplikasi. Silakan coba lagi.');
+                }
+            }
+        }
+
+        function showLogoutConfirm() {
+            if (confirm('Apakah Anda yakin ingin keluar?')) {
+                alert('Anda telah keluar dari aplikasi');
+            }
+        }
+
+        function render() {
+            try {
+                const app = document.getElementById('app');
+                if (!app) return;
+                app.innerHTML = renderCurrentTab() + renderTabBar() + (selectedApp ? renderDownloadModal() : '');
+                setupEvents();
+                setTimeout(() => lucide.createIcons(), 100);
+            } catch (error) {
+                console.error('Render error:', error);
+            }
+        }
+
+        function setupEvents() {
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) {
+                searchInput.addEventListener('input', (e) => {
+                    searchQuery = e.target.value;
+                    render();
+                });
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                render();
+            } catch (error) {
+                console.error('Initialization error:', error);
+            }
+        });
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akhtar Store 3.0 - Mobile App Store</title>
+    <meta name="description" content="Jelajahi koleksi aplikasi kreatif, produktif, dan menghibur yang dibuat oleh Akhtar. Dari alat AI hingga game, temukan aplikasi favorit baru Anda.">
+    <meta name="author" content="Akhtar">
+    <meta name="keywords" content="Akhtar, aplikasi, play store, permainan, produktivitas, kreativitas, alat, kategori, premium">
+    <meta property="og:title" content="Akhtar Store 3.0 - Temukan Aplikasi Luar Biasa">
+    <meta property="og:description" content="Jelajahi koleksi aplikasi kreatif, produktif, dan menghibur yang dibuat oleh Akhtar.">
+    <meta property="og:type" content="website">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: #F8FAFC;
+        }
+        .bg-grid-pattern {
+            background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.15) 1px, transparent 0);
+            background-size: 20px 20px;
+        }
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .animate-in {
+            animation-duration: 0.3s;
+            animation-fill-mode: both;
+        }
+        .fade-in {
+            animation-name: fadeIn;
+        }
+        .slide-in-from-bottom {
+            animation-name: slideInFromBottom;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideInFromBottom {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        @keyframes shimmer {
+            0% {
+                background-position: -468px 0;
+            }
+            100% {
+                background-position: 468px 0;
+            }
+        }
+        .shimmer {
+            background: linear-gradient(90deg, #F59E0B 25%, #FBBF24 50%, #F59E0B 75%);
+            background-size: 468px 100%;
+            animation: shimmer 2s infinite;
+        }
+        .premium-glow {
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.3);
+        }
+        .premium-glow:hover {
+            box-shadow: 0 0 30px rgba(245, 158, 11, 0.5);
+        }
+        /* Ubah grid jadi scroll horizontal */
+        .app-grid {
+            display: flex;
+            overflow-x: auto;
+            padding: 0 16px;
+            gap: 16px;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        .app-grid::-webkit-scrollbar {
+            display: none;
+        }
+        .app-grid-container {
+            margin: 24px 0;
+        }
+        .app-card {
+            min-width: 100px;
+            aspect-ratio: 1;
+            background: white;
+            border-radius: 16px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            min-height: 140px;
+        }
+        .app-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        .app-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+        .app-icon.premium {
+            background: linear-gradient(135deg, #F59E0B, #FBBF24);
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+        }
+        .app-name {
+            font-size: 11px;
+            font-weight: 700;
+            color: #1F2937;
+            text-align: center;
+            line-height: 1.2;
+            margin-bottom: 4px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+        }
+        .app-details {
+            font-size: 9px;
+            color: #6B7280;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+        .app-button {
+            width: 100%;
+            padding: 6px 8px;
+            border-radius: 8px;
+            font-size: 10px;
+            font-weight: 700;
+            text-align: center;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .install-button {
+            background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+            color: white;
+        }
+        .premium-button {
+            background: linear-gradient(135deg, #F59E0B, #FBBF24);
+            color: white;
+        }
+        .disabled-button {
+            background: #9CA3AF;
+            color: white;
+            cursor: not-allowed;
+        }
+        .premium-badge {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            background: linear-gradient(135deg, #F59E0B, #FBBF24);
+            color: white;
+            font-size: 8px;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            z-index: 10;
+        }
+        .tab-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid #E5E7EB;
+            display: flex;
+            padding: 8px 0;
+            z-index: 50;
+        }
+        .tab-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .tab-item.active {
+            color: #3B82F6;
+        }
+        .tab-item:not(.active) {
+            color: #6B7280;
+        }
+        .tab-label {
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+        .content-container {
+            padding-bottom: 80px;
+        }
+        .header {
+            background: white;
+            border-bottom: 1px solid #E5E7EB;
+            padding: 16px;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+        }
+        .search-container {
+            display: flex;
+            align-items: center;
+            background: #F3F4F6;
+            border-radius: 16px;
+            padding: 12px 16px;
+            margin-top: 16px;
+        }
+        .search-input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            outline: none;
+            font-size: 16px;
+            color: #1F2937;
+            margin-left: 12px;
+        }
+        .search-input::placeholder {
+            color: #9CA3AF;
+        }
+        .section-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1F2937;
+            margin: 0;
+        }
+        .featured-scroll {
+            display: flex;
+            overflow-x: auto;
+            padding: 0 16px;
+            gap: 16px;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        .featured-scroll::-webkit-scrollbar {
+            display: none;
+        }
+        .featured-card {
+            min-width: 280px;
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            position: relative;
+        }
+        .featured-card.premium {
+            background: #FFFBEB;
+            border: 2px solid #FED7AA;
+        }
+        .featured-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+        .featured-icon.premium {
+            background: linear-gradient(135deg, #F59E0B, #FBBF24);
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+        }
+        .featured-info {
+            flex: 1;
+        }
+        .featured-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1F2937;
+            margin-bottom: 4px;
+        }
+        .featured-details {
+            font-size: 14px;
+            color: #6B7280;
+            margin-bottom: 4px;
+        }
+        .featured-price {
+            font-size: 14px;
+            font-weight: 700;
+            color: #F59E0B;
+        }
+        .featured-button {
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 100;
+        }
+        .modal-content {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 64px 32px;
+            text-align: center;
+        }
+        .empty-icon {
+            width: 80px;
+            height: 80px;
+            color: #D1D5DB;
+            margin-bottom: 16px;
+        }
+        .empty-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1F2937;
+            margin-bottom: 8px;
+        }
+        .empty-subtitle {
+            font-size: 16px;
+            color: #6B7280;
+            line-height: 1.5;
+        }
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+        }
+        .profile-avatar-text {
+            font-size: 36px;
+            font-weight: 800;
+            color: white;
+        }
+        .stats-container {
+            display: flex;
+            background: white;
+            padding: 24px 32px;
+            border-bottom: 1px solid #E5E7EB;
+        }
+        .stat-item {
+            flex: 1;
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 32px;
+            font-weight: 800;
+            color: #1F2937;
+            margin-bottom: 4px;
+        }
+        .stat-label {
+            font-size: 14px;
+            color: #6B7280;
+            font-weight: 600;
+        }
+        .stat-divider {
+            width: 1px;
+            background: #E5E7EB;
+            margin: 0 16px;
+        }
+    </style>
+</head>
+<body>
+    <div id="app"></div>
+    <script>
+        const appsData = [
+            { id: 1, name: 'AI Image Creator', category: 'Kreativitas', icon: 'Bot', url: 'ai-create-image-by-akhtar.txt', size: 15.2, featured: true },
+            { id: 2, name: 'Office Suite', category: 'Produktifitas', icon: 'Briefcase', url: 'aplikasi-koding-dan-power-poin.txt', size: 25.5, featured: true },
+            { id: 3, name: 'Easy Cloud', category: 'Penyimpanan', icon: 'Cloud', url: 'easy-cloud.txt', size: 8.1, featured: false },
+            { id: 4, name: 'Easy Data', category: 'Produktifitas', icon: 'BarChart3', url: 'easy-data.txt', size: 5.4 },
+            { id: 5, name: 'Easy Maps', category: 'Navigasi', icon: 'Map', url: 'easy-map.txt', size: 12.8 },
+            { id: 6, name: 'Easy Search', category: 'Utilitas', icon: 'Search', url: 'easy-search.txt', size: 2.3 },
+            { id: 7, name: 'Easy Translate', category: 'Utilitas', icon: 'Globe', url: 'easy-translate.txt', size: 4.9 },
+            { id: 8, name: 'Code Viewer', category: 'Developer', icon: 'Code', url: 'easy-view-kode.txt', size: 1.8 },
+            { id: 9, name: 'Drawing App', category: 'Kreativitas', icon: 'Brush', url: 'gambar-akhtar.html', size: 3.5 },
+            { id: 10, name: 'Block Blast', category: 'Permainan', icon: 'Square', url: 'block-blast.txt', size: 22.7 },
+            { id: 11, name: 'Batu Gunting Kertas', category: 'Permainan', icon: 'Scissors', url: 'gunting-batu-kertas.txt', size: 1.5 },
+            { id: 12, name: 'Klik Cepat', category: 'Permainan', icon: 'MousePointer', url: 'klick-cepat.txt', size: 1.2 },
+            { id: 13, name: 'Kartu Memori', category: 'Permainan', icon: 'Brain', url: 'memory-card.txt', size: 2.1 },
+            { id: 14, name: 'Tebak Angka', category: 'Permainan', icon: 'Hash', url: 'tebak-angka.txt', size: 0.9 },
+            { id: 15, name: 'Tic Tac Toe', category: 'Permainan', icon: 'Grid3X3', url: 'tic-tac-toe.txt', size: 0.8 },
+            { id: 16, name: 'Kuis Trivia', category: 'Permainan', icon: 'HelpCircle', url: 'trivia-quiz.txt', size: 3.3 },
+            { id: 17, name: 'HTML File Reader', category: 'Developer', icon: 'FileCode', url: 'html file reader.txt', size: 0.5 },
+            { id: 18, name: 'Notepad Sederhana', category: 'Produktifitas', icon: 'StickyNote', url: 'notepad.txt', size: 0.6 },
+            { id: 19, name: 'Jadwal Sholat', category: 'Religi', icon: 'Clock', url: 'jadwal solat.txt', size: 4.5 },
+            { id: 20, name: 'Background Remover', category: 'Kreativitas', icon: 'Sparkles', url: 'background-remover.html', size: 6.2 },
+            { id: 21, name: 'Kalkulator', category: 'Utilitas', icon: 'Calculator', url: 'kalkulator.txt', size: 1.1 },
+            { id: 22, name: 'QR Code Generator', category: 'Utilitas', icon: 'QrCode', url: 'qr-code-generator.txt', size: 1.4 },
+            { id: 23, name: 'Quran Apps', category: 'Religi', icon: 'BookOpen', url: 'quran-app.txt', size: 18.0, featured: true },
+            { id: 24, name: 'Stopwatch & Timer', category: 'Utilitas', icon: 'Timer', url: 'stopwatch.html', size: 0.7, featured: false },
+            { id: 25, name: 'Konverter Satuan', category: 'Utilitas', icon: 'RefreshCw', url: 'konverter_satuan.html', size: 0.9 },
+            { id: 26, name: 'Pembuat Kata Sandi', category: 'Keamanan', icon: 'Key', url: 'pembuat-kata-sandi.html', size: 0.6, featured: false },
+            { id: 27, name: 'Penghitung Kata', category: 'Produktifitas', icon: 'FileText', url: 'penghitung-kata.html', size: 0.5 },
+            { id: 28, name: 'Speed Test', category: 'Utilitas', icon: 'Zap', url: 'speed-test.txt', size: 1.8, featured: false },
+            { id: 29, name: 'Fisika Simulator', category: 'Permainan', icon: 'Atom', url: 'fisika-simulator.html', size: 5.5, featured: false },
+            { id: 30, name: 'Penggabung HTML', category: 'Developer', icon: 'Link', url: 'html-merger.html', size: 2.1 },
+            { id: 31, name: 'Jurnal Hati', category: 'Kesehatan & Kebugaran', icon: 'Heart', url: 'jurnal-hati.txt', size: 3.1 },
+            { id: 32, name: 'Manajer Anggaran', category: 'Keuangan', icon: 'DollarSign', url: 'manajer-anggaran.txt', size: 4.2 },
+            { id: 33, name: 'Perencana Perjalanan', category: 'Perjalanan', icon: 'Plane', url: 'perencana-perjalanan.txt', size: 9.5 },
+            { id: 34, name: 'Pelacak Kebiasaan', category: 'Produktifitas', icon: 'CheckSquare', url: 'pelacak-kebiasaan.txt', size: 2.9 },
+            { id: 35, name: 'Perekam Suara', category: 'Utilitas', icon: 'Mic', url: 'perekam-suara.txt', size: 3.2 },
+            { id: 36, name: 'Cuaca & Iklim', category: 'Gaya Hidup', icon: 'Sun', url: 'cuaca-dan-iklim.txt', size: 6.5, featured: false },
+            { id: 37, name: 'Editor Markdown', category: 'Developer', icon: 'FileEdit', url: 'editor-markdown.txt', size: 4.1 },
+            { id: 38, name: 'Penghasil Palet Warna', category: 'Kreativitas', icon: 'Palette', url: 'penghasil-palet-warna.txt', size: 1.9, featured: false },
+            { id: 39, name: 'Aplikasi Koding', category: 'Developer', icon: 'Terminal', url: 'aplikasi-koding.txt', size: 5.0 },
+            { id: 40, name: 'Spin Wheel', category: 'Permainan', icon: 'RotateCcw', url: 'spin-wheel.txt', size: 1.5 },
+            { id: 41, name: 'Lempar Dadu', category: 'Permainan', icon: 'Dice1', url: 'lempar-dadu.txt', size: 0.8 },
+            { id: 42, name: 'Cube Runner 3D', category: '3D Games', icon: 'Box', url: 'cube_runner_3d.html', size: 12.5 },
+            { id: 43, name: 'Space Explorer', category: '3D Games', icon: 'Rocket', url: 'space_explorer.html', size: 25.0 },
+            { id: 44, name: 'Maze Master 3D', category: '3D Games', icon: 'Hexagon', url: '#', size: 18.0, comingSoon: true },
+            { id: 45, name: 'Ludo', category: 'Permainan', icon: 'Dice6', url: 'ludo.html', size: 1.5 },
+            { id: 46, name: 'Pembuat Stiker', category: 'Kreativitas', icon: 'Sticker', url: '#', size: 2.5, comingSoon: true },
+            { id: 47, name: 'Editor Video', category: 'Kreativitas', icon: 'Video', url: '#', size: 35.0, comingSoon: true },
+            { id: 48, name: 'Desain Logo', category: 'Kreativitas', icon: 'Pen', url: '#', size: 8.5, comingSoon: true },
+            { id: 49, name: 'Pemindai Dokumen', category: 'Utilitas', icon: 'Scan', url: '#', size: 7.2, comingSoon: true },
+            { id: 50, name: 'Catur Online', category: 'Permainan', icon: 'Crown', url: '#', size: 5.8, comingSoon: true },
+            { id: 51, name: 'Sudoku', category: 'Permainan', icon: 'Grid9X9', url: '#', size: 1.2, comingSoon: true },
+            { id: 52, name: '2048', category: 'Permainan', icon: 'Brain', url: '#', size: 0.9, comingSoon: true },
+            { id: 53, name: 'Manajer Kata Sandi', category: 'Keamanan', icon: 'Lock', url: 'password-manager.html', size: 5.5, featured: false },
+            { id: 54, name: 'VPN Aman', category: 'Keamanan', icon: 'Shield', url: 'vpn.html', size: 8.0, featured: false },
+            { id: 55, name: 'Hadits Harian', category: 'Religi', icon: 'BookText', url: 'hadits-harian.txt', size: 3.0 },
+            { id: 56, name: 'Kalkulator PPN', category: 'Keuangan', icon: 'Receipt', url: 'ppn-calculator.html', size: 1.2 },
+            { id: 57, name: 'AI Assistant Pro', category: 'Produktifitas', icon: 'Bot', url: '#', size: 45.0, comingSoon: true, premium: true, price: 99000, description: 'Asisten AI canggih dengan fitur premium dan unlimited access' },
+            { id: 58, name: 'Photo Editor Pro', category: 'Kreativitas', icon: 'Camera', url: '#', size: 28.0, comingSoon: true, premium: true, price: 79000, description: 'Editor foto profesional dengan AI enhancement dan filter premium' },
+            { id: 59, name: 'Fitness Tracker Pro', category: 'Kesehatan & Kebugaran', icon: 'Dumbbell', url: '#', size: 32.0, comingSoon: true, premium: true, price: 149000, description: 'Pelacak kebugaran lengkap dengan personal trainer AI dan meal planner' },
+            { id: 60, name: 'Music Studio Pro', category: 'Musik', icon: 'Music', url: '#', size: 55.0, comingSoon: true, premium: true, price: 199000, description: 'Studio musik profesional dengan 500+ instrumen virtual dan AI composer' },
+            { id: 61, name: 'Language Learning Pro', category: 'Pendidikan', icon: 'GraduationCap', url: '#', size: 38.0, comingSoon: true, premium: true, price: 129000, description: 'Belajar 50+ bahasa dengan AI tutor personal dan sertifikat resmi' },
+            { id: 62, name: 'Project Manager Pro', category: 'Produktifitas', icon: 'Briefcase', url: '#', size: 41.0, comingSoon: true, premium: true, price: 169000, description: 'Manajemen proyek enterprise dengan analytics, automation, dan team collaboration' }
+        ];
+
+        let currentTab = 'store';
+        let searchQuery = '';
+        let selectedApp = null;
+        let downloadProgress = 0;
+        let downloadedMB = 0;
+        let isDownloadComplete = false;
+        let downloadStatus = '';
+
+        function formatPrice(price) {
+            return `Rp ${(price / 1000).toFixed(0)}k`;
+        }
+
+        function getIconName(iconName) {
+            const iconMap = {
+                'Bot': 'bot', 'Briefcase': 'briefcase', 'Cloud': 'cloud', 'BarChart3': 'bar-chart-3',
+                'Map': 'map', 'Search': 'search', 'Globe': 'globe', 'Code': 'code', 'Brush': 'brush',
+                'Square': 'square', 'Scissors': 'scissors', 'MousePointer': 'mouse-pointer', 'Brain': 'brain',
+                'Hash': 'hash', 'Grid3X3': 'grid-3x3', 'HelpCircle': 'help-circle', 'FileCode': 'file-code',
+                'StickyNote': 'sticky-note', 'Clock': 'clock', 'Sparkles': 'sparkles', 'Calculator': 'calculator',
+                'QrCode': 'qr-code', 'BookOpen': 'book-open', 'Timer': 'timer', 'RefreshCw': 'refresh-cw',
+                'Key': 'key', 'FileText': 'file-text', 'Zap': 'zap', 'Atom': 'atom', 'Link': 'link',
+                'Heart': 'heart', 'DollarSign': 'dollar-sign', 'Plane': 'plane', 'CheckSquare': 'check-square',
+                'Mic': 'mic', 'Sun': 'sun', 'FileEdit': 'file-edit', 'Palette': 'palette', 'Terminal': 'terminal',
+                'RotateCcw': 'rotate-ccw', 'Dice1': 'dice-1', 'Box': 'box', 'Rocket': 'rocket', 'Hexagon': 'hexagon',
+                'Dice6': 'dice-6', 'Sticker': 'sticker', 'Video': 'video', 'Pen': 'pen', 'Crown': 'crown',
+                'Grid9X9': 'grid-3x3', 'Lock': 'lock', 'Shield': 'shield', 'BookText': 'book-text', 'Receipt': 'receipt',
+                'Camera': 'camera', 'Dumbbell': 'dumbbell', 'Music': 'music', 'GraduationCap': 'graduation-cap', 'Scan': 'scan'
+            };
+            return iconMap[iconName] || 'square';
+        }
+
+        function renderHeader() {
+            return `
+                <div class="header">
+                    <div>
+                        <h1 style="font-size: 32px; font-weight: 800; margin-bottom: 4px; margin-top: 8px;">
+                            <span style="color: #3B82F6;">Akhtar</span><span style="color: #8B5CF6;">Store</span><span style="color: #6366F1; font-size: 24px; font-weight: 400;"> 3.0</span>
+                        </h1>
+                        <p style="font-size: 14px; color: #6B7280; font-weight: 600;">
+                            62 aplikasi tersedia • 6 premium
+                        </p>
+                    </div>
+                    <div class="search-container">
+                        <i data-lucide="search" style="width: 20px; height: 20px; color: #6B7280;"></i>
+                        <input
+                            type="text"
+                            id="searchInput"
+                            class="search-input"
+                            placeholder="Cari aplikasi amazing..."
+                            value="${searchQuery}"
+                        />
+                        <button
+                            onclick="currentTab = 'profile'; render()"
+                            style="width: 40px; height: 40px; border-radius: 12px; background: #EBF4FF; display: flex; align-items: center; justify-content: center; border: none; cursor: pointer; margin-left: 12px;"
+                        >
+                            <i data-lucide="user" style="width: 20px; height: 20px; color: #3B82F6;"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderTabBar() {
+            const tabs = [
+                { id: 'store', label: 'Store', icon: 'store' },
+                { id: 'search', label: 'Search', icon: 'search' },
+                { id: 'favorites', label: 'Favorites', icon: 'heart' },
+                { id: 'profile', label: 'Profile', icon: 'user' }
+            ];
+            return `
+                <div class="tab-bar">
+                    ${tabs.map(tab => `
+                        <div 
+                            class="tab-item ${currentTab === tab.id ? 'active' : ''}"
+                            onclick="currentTab = '${tab.id}'; render()"
+                        >
+                            <i data-lucide="${tab.icon}" style="width: 24px; height: 24px;"></i>
+                            <span class="tab-label">${tab.label}</span>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function renderAppCard(app) {
+            return `
+                <div class="app-card ${app.premium ? 'premium-glow' : ''}" onclick="openDownloadModal(${app.id})">
+                    ${app.premium ? `
+                        <div class="premium-badge">
+                            <i data-lucide="crown" style="width: 8px; height: 8px;"></i>
+                            <span>PRO</span>
+                        </div>
+                    ` : ''}
+                    <div class="app-icon ${app.premium ? 'premium' : ''}">
+                        <i data-lucide="${getIconName(app.icon)}" style="width: 20px; height: 20px; color: white;"></i>
+                    </div>
+                    <div class="app-name">${app.name}</div>
+                    <div class="app-details">
+                        ${app.category} • ${app.size} MB
+                    </div>
+                    ${app.premium && app.price ? `
+                        <div style="font-size: 10px; font-weight: 700; color: #F59E0B; margin-bottom: 8px;">
+                            ${formatPrice(app.price)}
+                        </div>
+                    ` : ''}
+                    <button class="app-button ${
+                        app.comingSoon 
+                            ? (app.premium ? 'premium-button' : 'disabled-button')
+                            : 'install-button'
+                    }" ${app.comingSoon && !app.premium ? 'disabled' : ''}>
+                        ${app.comingSoon ? (app.premium ? 'Pre-Order' : 'Segera Hadir') : 'Install'}
+                    </button>
+                </div>
+            `;
+        }
+
+        function renderFeaturedCard(app) {
+            return `
+                <div class="featured-card ${app.premium ? 'premium' : ''}" onclick="openDownloadModal(${app.id})">
+                    ${app.premium ? `
+                        <div class="premium-badge">
+                            <i data-lucide="crown" style="width: 12px; height: 12px;"></i>
+                            <span>PRO</span>
+                        </div>
+                    ` : ''}
+                    <div class="featured-icon ${app.premium ? 'premium' : ''}">
+                        <i data-lucide="${getIconName(app.icon)}" style="width: 32px; height: 32px; color: white;"></i>
+                    </div>
+                    <div class="featured-info">
+                        <div class="featured-name">${app.name}</div>
+                        <div class="featured-details">${app.category} • ${app.size} MB</div>
+                        ${app.premium && app.price ? `
+                            <div class="featured-price">${formatPrice(app.price)}</div>
+                        ` : ''}
+                    </div>
+                    <button class="featured-button ${
+                        app.comingSoon 
+                            ? (app.premium ? 'premium-button' : 'disabled-button')
+                            : 'install-button'
+                    }" ${app.comingSoon && !app.premium ? 'disabled' : ''}>
+                        ${app.comingSoon ? (app.premium ? 'Pre-Order' : 'Segera Hadir') : 'Install'}
+                    </button>
+                </div>
+            `;
+        }
+
+        function renderStoreTab() {
+            const filteredApps = searchQuery 
+                ? appsData.filter(app => 
+                    app.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                    app.category.toLowerCase().includes(searchQuery.toLowerCase())
+                  )
+                : appsData;
+            const featuredApps = filteredApps.filter(app => app.featured);
+            const premiumApps = filteredApps.filter(app => app.premium && app.comingSoon);
+            const categories = [...new Set(appsData.map(app => app.category))];
+            let content = renderHeader();
+            content += '<div class="content-container">';
+
+            if (searchQuery) {
+                content += `
+                    <div class="app-grid-container">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin: 0 16px 16px;">
+                            <h2 class="section-title">Hasil Pencarian</h2>
+                            <span style="font-size: 12px; color: #6B7280;">${filteredApps.length} hasil</span>
+                        </div>
+                        <div class="app-grid">
+                            ${filteredApps.map(app => renderAppCard(app)).join('')}
+                        </div>
+                    </div>
+                `;
+            } else {
+                if (featuredApps.length > 0) {
+                    content += `
+                        <div class="section-title">Aplikasi Unggulan</div>
+                        <div class="featured-scroll">
+                            ${featuredApps.map(app => renderFeaturedCard(app)).join('')}
+                        </div>
+                    `;
+                }
+                if (premiumApps.length > 0) {
+                    content += `
+                        <div style="display: flex; align-items: center; margin: 24px 16px 16px 16px;">
+                            <i data-lucide="crown" style="width: 32px; height: 32px; color: #F59E0B; margin-right: 12px;"></i>
+                            <h2 style="font-size: 24px; font-weight: 800; color: #D97706;">
+                                Aplikasi Premium
+                            </h2>
+                        </div>
+                        <div class="featured-scroll">
+                            ${premiumApps.map(app => renderFeaturedCard(app)).join('')}
+                        </div>
+                    `;
+                }
+                categories.forEach(category => {
+                    const categoryApps = appsData.filter(app => 
+                        app.category === category && (!app.premium || !app.comingSoon)
+                    );
+                    if (categoryApps.length === 0) return;
+                    content += `
+                        <div class="app-grid-container">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin: 0 16px 16px;">
+                                <h2 class="section-title">${category}</h2>
+                                <span style="font-size: 12px; color: #6B7280;">${categoryApps.length} aplikasi</span>
+                            </div>
+                            <div class="app-grid">
+                                ${categoryApps.map(app => renderAppCard(app)).join('')}
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+            content += '</div>';
+            return content;
+        }
+
+        function renderSearchTab() {
+            const filteredApps = searchQuery
+                ? appsData.filter(app =>
+                    app.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                    app.category.toLowerCase().includes(searchQuery.toLowerCase())
+                  )
+                : [];
+            return `
+                <div class="header">
+                    <h1 style="font-size: 32px; font-weight: 800; margin-bottom: 8px; margin-top: 8px; color: #1F2937;">
+                        Cari Aplikasi
+                    </h1>
+                    <div class="search-container">
+                        <i data-lucide="search" style="width: 20px; height: 20px; color: #6B7280;"></i>
+                        <input
+                            type="text"
+                            id="searchInput"
+                            class="search-input"
+                            placeholder="Cari aplikasi amazing..."
+                            value="${searchQuery}"
+                        />
+                    </div>
+                </div>
+                <div class="content-container">
+                    ${searchQuery ? `
+                        <div class="app-grid-container">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin: 0 16px 16px;">
+                                <h2 class="section-title">Hasil Pencarian</h2>
+                                <span style="font-size: 12px; color: #6B7280;">${filteredApps.length} hasil</span>
+                            </div>
+                            <div class="app-grid">
+                                ${filteredApps.map(app => renderAppCard(app)).join('')}
+                            </div>
+                        </div>
+                    ` : `
+                        <div class="empty-state">
+                            <i data-lucide="search" class="empty-icon"></i>
+                            <div class="empty-title">Mulai Pencarian</div>
+                            <div class="empty-subtitle">
+                                Ketik nama aplikasi atau kategori yang ingin Anda cari
+                            </div>
+                        </div>
+                    `}
+                </div>
+            `;
+        }
+
+        function renderFavoritesTab() {
+            const favoriteApps = appsData.filter(app => app.featured);
+            return `
+                <div class="header">
+                    <h1 style="font-size: 32px; font-weight: 800; margin-bottom: 8px; margin-top: 8px; color: #1F2937;">
+                        Favorit
+                    </h1>
+                    <p style="font-size: 16px; color: #6B7280;">
+                        ${favoriteApps.length} aplikasi favorit Anda
+                    </p>
+                </div>
+                <div class="content-container">
+                    ${favoriteApps.length > 0 ? `
+                        <div class="app-grid-container">
+                            <div class="app-grid">
+                                ${favoriteApps.map(app => renderAppCard(app)).join('')}
+                            </div>
+                        </div>
+                    ` : `
+                        <div class="empty-state">
+                            <i data-lucide="heart" class="empty-icon"></i>
+                            <div class="empty-title">Belum Ada Favorit</div>
+                            <div class="empty-subtitle">
+                                Aplikasi yang Anda tandai sebagai favorit akan muncul di sini
+                            </div>
+                        </div>
+                    `}
+                </div>
+            `;
+        }
+
+        function renderProfileTab() {
+            return `
+                <div class="header" style="text-align: center; padding: 32px 16px;">
+                    <div class="profile-avatar">
+                        <span class="profile-avatar-text">AK</span>
+                    </div>
+                    <h1 style="font-size: 24px; font-weight: 800; color: #1F2937; margin-bottom: 4px;">
+                        Akhtar
+                    </h1>
+                    <p style="font-size: 16px; color: #F59E0B; font-weight: 600;">
+                        Premium User
+                    </p>
+                </div>
+                <div class="stats-container">
+                    <div class="stat-item">
+                        <div class="stat-number">62</div>
+                        <div class="stat-label">Aplikasi</div>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <div class="stat-number">6</div>
+                        <div class="stat-label">Premium</div>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <div class="stat-number">3</div>
+                        <div class="stat-label">Favorit</div>
+                    </div>
+                </div>
+                <div class="content-container" style="padding: 24px 16px;">
+                    <div style="background: white; border-radius: 16px; overflow: hidden; margin-bottom: 24px;">
+                        <div style="display: flex; align-items: center; padding: 16px 20px; border-bottom: 1px solid #F3F4F6;">
+                            <i data-lucide="crown" style="width: 24px; height: 24px; color: #F59E0B; margin-right: 16px;"></i>
+                            <span style="flex: 1; font-size: 16px; font-weight: 600; color: #1F2937;">Berlangganan Premium</span>
+                            <span style="background: #F59E0B; color: white; font-size: 12px; font-weight: 800; padding: 4px 8px; border-radius: 8px;">PRO</span>
+                        </div>
+                        <div style="display: flex; align-items: center; padding: 16px 20px; border-bottom: 1px solid #F3F4F6;">
+                            <i data-lucide="download" style="width: 24px; height: 24px; color: #6B7280; margin-right: 16px;"></i>
+                            <span style="flex: 1; font-size: 16px; font-weight: 600; color: #1F2937;">Unduhan Saya</span>
+                        </div>
+                        <div style="display: flex; align-items: center; padding: 16px 20px; border-bottom: 1px solid #F3F4F6;">
+                            <i data-lucide="heart" style="width: 24px; height: 24px; color: #6B7280; margin-right: 16px;"></i>
+                            <span style="flex: 1; font-size: 16px; font-weight: 600; color: #1F2937;">Aplikasi Favorit</span>
+                        </div>
+                        <div style="display: flex; align-items: center; padding: 16px 20px;">
+                            <i data-lucide="settings" style="width: 24px; height: 24px; color: #6B7280; margin-right: 16px;"></i>
+                            <span style="flex: 1; font-size: 16px; font-weight: 600; color: #1F2937;">Pengaturan</span>
+                        </div>
+                    </div>
+                    <button 
+                        onclick="showLogoutConfirm()"
+                        style="display: flex; align-items: center; justify-content: center; background: #EF4444; padding: 16px; border-radius: 16px; width: 100%; border: none; cursor: pointer;"
+                    >
+                        <i data-lucide="log-out" style="width: 20px; height: 20px; color: white; margin-right: 8px;"></i>
+                        <span style="color: white; font-size: 16px; font-weight: 700;">Keluar</span>
+                    </button>
+                </div>
+            `;
+        }
+
+        function renderDownloadModal() {
+            if (!selectedApp) return '';
+            return `
+                <div class="modal-overlay" onclick="closeDownloadModal()">
+                    <div class="modal-content" onclick="event.stopPropagation()">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px;">
+                            <div style="display: flex; align-items: center; gap: 16px; flex: 1;">
+                                <div class="featured-icon ${selectedApp.premium ? 'premium' : ''}">
+                                    <i data-lucide="${getIconName(selectedApp.icon)}" style="width: 32px; height: 32px; color: white;"></i>
+                                    ${selectedApp.premium ? `
+                                        <div style="position: absolute; top: -4px; right: -4px; background: #F59E0B; border-radius: 50%; padding: 4px;">
+                                            <i data-lucide="crown" style="width: 12px; height: 12px; color: white;"></i>
+                                        </div>
+                                    ` : ''}
+                                </div>
+                                <div style="flex: 1; min-width: 0;">
+                                    <h3 style="font-size: 18px; font-weight: 700; color: #1F2937; margin-bottom: 4px;">
+                                        ${selectedApp.name}
+                                    </h3>
+                                    <p style="font-size: 14px; color: #6B7280; margin-bottom: 4px;">
+                                        ${selectedApp.category} • ${selectedApp.size} MB
+                                    </p>
+                                    ${selectedApp.premium && selectedApp.price ? `
+                                        <p style="font-size: 14px; font-weight: 700; color: #F59E0B;">
+                                            ${formatPrice(selectedApp.price)}
+                                        </p>
+                                    ` : ''}
+                                </div>
+                            </div>
+                            <button
+                                onclick="closeDownloadModal()"
+                                style="padding: 8px; border-radius: 12px; background: transparent; border: none; cursor: pointer; color: #6B7280;"
+                            >
+                                <i data-lucide="x" style="width: 20px; height: 20px;"></i>
+                            </button>
+                        </div>
+                        ${selectedApp.premium && selectedApp.description ? `
+                            <div style="margin-bottom: 24px; padding: 16px; background: linear-gradient(135deg, #FFFBEB, #FEF3C7); border-radius: 12px; border: 1px solid #FED7AA;">
+                                <h4 style="font-size: 14px; font-weight: 700; color: #92400E; margin-bottom: 8px; display: flex; align-items: center;">
+                                    <i data-lucide="star" style="width: 16px; height: 16px; margin-right: 4px;"></i>
+                                    Fitur Premium
+                                </h4>
+                                <p style="font-size: 12px; color: #A16207;">
+                                    ${selectedApp.description}
+                                </p>
+                            </div>
+                        ` : ''}
+                        ${!isDownloadComplete ? `
+                            <div style="margin-bottom: 24px;">
+                                <p style="text-align: center; font-weight: 600; color: #3B82F6; margin-bottom: 16px;" id="download-status-text">
+                                    ${downloadStatus}
+                                </p>
+                                <div style="width: 100%; background: #E5E7EB; border-radius: 12px; height: 12px; overflow: hidden;">
+                                    <div id="download-progress-bar"
+                                         style="height: 100%; background: linear-gradient(135deg, #3B82F6, #8B5CF6); border-radius: 12px; transition: width 0.5s ease; width: ${downloadProgress}%;"
+                                    ></div>
+                                </div>
+                                <p id="download-progress-text" style="text-align: center; font-size: 12px; color: #6B7280; margin-top: 8px;">
+                                    ${downloadedMB.toFixed(2)} MB / ${selectedApp.size} MB
+                                </p>
+                            </div>
+                        ` : `
+                            <div style="text-align: center; margin-bottom: 24px;">
+                                <div style="width: 80px; height: 80px; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; background: ${
+                                    selectedApp.comingSoon 
+                                        ? (selectedApp.premium ? 'linear-gradient(135deg, #FEF3C7, #FED7AA)' : 'linear-gradient(135deg, #F3F4F6, #E5E7EB)')
+                                        : 'linear-gradient(135deg, #DCFCE7, #BBF7D0)'
+                                };">
+                                    ${selectedApp.comingSoon ? (
+                                        selectedApp.premium 
+                                            ? '<i data-lucide="crown" style="width: 40px; height: 40px; color: #F59E0B;"></i>'
+                                            : '<i data-lucide="clock" style="width: 40px; height: 40px; color: #6B7280;"></i>'
+                                    ) : '<i data-lucide="check-circle" style="width: 40px; height: 40px; color: #10B981;"></i>'}
+                                </div>
+                                <h4 style="font-size: 20px; font-weight: 700; color: #1F2937; margin-bottom: 8px;">
+                                    ${selectedApp.comingSoon 
+                                        ? (selectedApp.premium ? 'Premium - Segera Hadir!' : 'Segera Hadir!')
+                                        : 'Unduhan Selesai!'
+                                    }
+                                </h4>
+                                <p style="color: #6B7280; font-size: 14px; margin-bottom: 16px;">
+                                    ${selectedApp.comingSoon 
+                                        ? (selectedApp.premium 
+                                            ? 'Aplikasi premium ini masih dalam pengembangan. Pre-order sekarang!'
+                                            : 'Aplikasi ini masih dalam pengembangan.'
+                                          )
+                                        : 'Aplikasi siap digunakan. Klik untuk membuka.'
+                                    }
+                                </p>
+                                <button
+                                    onclick="${selectedApp.comingSoon ? 'closeDownloadModal()' : 'openApp()'}"
+                                    style="width: 100%; font-weight: 700; padding: 12px 24px; border-radius: 12px; border: none; cursor: pointer; transition: all 0.2s ease; ${
+                                        selectedApp.comingSoon
+                                            ? (selectedApp.premium 
+                                                ? 'background: linear-gradient(135deg, #F59E0B, #FBBF24); color: white;'
+                                                : 'background: #9CA3AF; color: white;'
+                                              )
+                                            : 'background: linear-gradient(135deg, #10B981, #059669); color: white;'
+                                    }"
+                                >
+                                    ${selectedApp.comingSoon 
+                                        ? (selectedApp.premium ? 'Pre-Order Sekarang' : 'Kembali')
+                                        : 'Buka Aplikasi'
+                                    }
+                                </button>
+                            </div>
+                        `}
+                        <button
+                            onclick="closeDownloadModal()"
+                            style="width: 100%; margin-top: 16px; color: #6B7280; font-weight: 500; padding: 8px; background: transparent; border: none; cursor: pointer;"
+                        >
+                            Tutup
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderCurrentTab() {
+            switch (currentTab) {
+                case 'search': return renderSearchTab();
+                case 'favorites': return renderFavoritesTab();
+                case 'profile': return renderProfileTab();
+                default: return renderStoreTab();
+            }
+        }
+
+        // Update modal tanpa re-render
+        function updateDownloadModal() {
+            if (!selectedApp) return;
+            const bar = document.getElementById('download-progress-bar');
+            const text = document.getElementById('download-progress-text');
+            const status = document.getElementById('download-status-text');
+            if (bar) bar.style.width = `${downloadProgress}%`;
+            if (text) text.textContent = `${downloadedMB.toFixed(2)} MB / ${selectedApp.size} MB`;
+            if (status) status.textContent = downloadStatus;
+        }
+
+        function openDownloadModal(appId) {
+            selectedApp = appsData.find(app => app.id === appId);
+            if (!selectedApp) return;
+            downloadProgress = 0;
+            downloadedMB = 0;
+            isDownloadComplete = false;
+            if (selectedApp.comingSoon) {
+                downloadStatus = selectedApp.premium ? 'Aplikasi Premium - Segera Hadir!' : 'Aplikasi ini akan segera hadir!';
+                setTimeout(() => {
+                    isDownloadComplete = true;
+                    render();
+                }, 1000);
+                render();
+                return;
+            }
+            downloadStatus = 'Mengunduh...';
+            render();
+            const interval = setInterval(() => {
+                if (isDownloadComplete) {
+                    clearInterval(interval);
+                    return;
+                }
+                const increment = Math.random() * 15 + 5;
+                downloadProgress = Math.min(downloadProgress + increment, 100);
+                downloadedMB = (downloadProgress / 100) * selectedApp.size;
+                if (downloadProgress >= 100) {
+                    downloadStatus = 'Unduhan Selesai!';
+                    setTimeout(() => {
+                        isDownloadComplete = true;
+                        clearInterval(interval);
+                        render();
+                    }, 500);
+                }
+                updateDownloadModal();
+            }, 200);
+        }
+
+        function closeDownloadModal() {
+            selectedApp = null;
+            render();
+        }
+
+        function openApp() {
+            if (selectedApp && !selectedApp.comingSoon) {
+                try {
+                    window.open('https://github.com/akhtarnurrahman1/apaan-sih132', '_blank');
+                } catch (error) {
+                    console.error('Error opening app:', error);
+                    alert('Tidak dapat membuka aplikasi. Silakan coba lagi.');
+                }
+            }
+        }
+
+        function showLogoutConfirm() {
+            if (confirm('Apakah Anda yakin ingin keluar?')) {
+                alert('Anda telah keluar dari aplikasi');
+            }
+        }
+
+        function render() {
+            try {
+                const app = document.getElementById('app');
+                if (!app) return;
+                app.innerHTML = renderCurrentTab() + renderTabBar() + (selectedApp ? renderDownloadModal() : '');
+                setupEvents();
+                setTimeout(() => lucide.createIcons(), 100);
+            } catch (error) {
+                console.error('Render error:', error);
+            }
+        }
+
+        function setupEvents() {
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) {
+                searchInput.addEventListener('input', (e) => {
+                    searchQuery = e.target.value;
+                    render();
+                });
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                render();
+            } catch (error) {
+                console.error('Initialization error:', error);
+            }
+        });
+    </script>
+</body>
+</html>
